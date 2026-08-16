@@ -1,6 +1,9 @@
 /target
 /.scratch/
 /dist/
+*.log
+*.tmp
+.tmp-*
 
 # IDEs and editors
 .vscode/

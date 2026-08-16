@@ -16,7 +16,9 @@ try {
     }
 
     $target = 'x86_64-pc-windows-msvc'
-    foreach ($crate in @('quick-xml', 'anyhow', 'memmap2')) {
+    # virtualcam 1.x intentionally uses anyhow for its backend errors. Keep the
+    # Wayland-only exclusions narrow so a future Windows edge cannot hide here.
+    foreach ($crate in @('quick-xml', 'memmap2')) {
         $tree = (& cargo tree --locked --target $target --invert $crate 2>&1 | Out-String)
         if ($LASTEXITCODE -ne 0) {
             throw "Could not inspect the Windows dependency graph for $crate.`n$tree"

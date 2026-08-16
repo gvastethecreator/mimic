@@ -1,0 +1,75 @@
+{
+  "source_commit": "bbdc901c2fd0e08eef46558a1485f5364f815235",
+  "working_tree_dirty": true,
+  "generated_at": "2026-08-15T04:07:39Z",
+  "scanned_scope": [
+    "."
+  ],
+  "excluded_directories": [
+    ".cache",
+    ".git",
+    ".hg",
+    ".next",
+    ".nuxt",
+    ".scratch",
+    ".svn",
+    ".turbo",
+    ".venv",
+    "__pycache__",
+    "build",
+    "coverage",
+    "dist",
+    "docs/codemap",
+    "generated",
+    "node_modules",
+    "out",
+    "target",
+    "vendor",
+    "venv"
+  ],
+  "fingerprint_algorithm": "sha256-path-content-v1",
+  "modules": [
+    {
+      "id": ".",
+      "path": ".",
+      "file_count": 8,
+      "fingerprint": "d1e6dcea8609797d4e1292ecb29264c8095617a2d1268001aa0cbb633b7c5db5"
+    },
+    {
+      "id": ".github",
+      "path": ".github",
+      "file_count": 1,
+      "fingerprint": "10d4011f1738414128685955cad65b5c59ef539b9709534194aa12525dcd0a52"
+    },
+    {
+      "id": ".vscode",
+      "path": ".vscode",
+      "file_count": 1,
+      "fingerprint": "db479159b202a5dfa83876479dac82f40171fa29fa9973fd711ef71ea4babcfb"
+    },
+    {
+      "id": "assets",
+      "path": "assets",
+      "file_count": 1,
+      "fingerprint": "77dc5f7a1f454bc52a10377d2e3ef42cfbf55e888c7a7c68d638577437113f14"
+    },
+    {
+      "id": "docs",
+      "path": "docs",
+      "file_count": 18,
+      "fingerprint": "4eeb8a68370b7834f951893757cc96c467d94f24c9d5ba3402421611bef10543"
+    },
+    {
+      "id": "scripts",
+      "path": "scripts",
+      "file_count": 5,
+      "fingerprint": "eeb1da30a0b156261687958127d7d414f68be7986724a81cd2df5249c7ea75c3"
+    },
+    {
+      "id": "src",
+      "path": "src",
+      "file_count": 11,
+      "fingerprint": "1b03e1a613617983876b3f78e9a60e01f3c18fd340617ad9d9868f175814a6de"
+    }
+  ]
+}

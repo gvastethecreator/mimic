@@ -10,6 +10,9 @@ use std::time::Duration;
 
 use sha2::{Digest, Sha256};
 
+use winreg::RegKey;
+use winreg::enums::HKEY_CLASSES_ROOT;
+
 const FFMPEG_URL: &str =
     "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/ffmpeg-win32-x64";
 const FFMPEG_BYTES: u64 = 82_797_568;
@@ -18,6 +21,7 @@ const UNITY_CAPTURE_URL: &str = "https://raw.githubusercontent.com/schellingb/Un
 const UNITY_CAPTURE_BYTES: u64 = 157_696;
 const UNITY_CAPTURE_SHA256: &str =
     "72812f5363d8ecb45632253f8c8c888844b1b62e27616f3c8cc21064ccde25e5";
+const UNITY_CAPTURE_CLSID: &str = "{5C2CD55C-92AD-4999-8666-912BD3E70010}";
 
 unsafe extern "system" {
     pub fn ShellExecuteW(
@@ -91,14 +95,16 @@ pub fn available_virtual_camera_backends() -> Vec<VirtualCameraBackend> {
     if virtualcam::backend::windows_obs::is_available() {
         backends.push(VirtualCameraBackend::Obs);
     }
-    if virtualcam::backend::windows_unity::is_available() {
+    if is_unity_capture_registered() {
         backends.push(VirtualCameraBackend::UnityCapture);
     }
     backends
 }
 
 pub fn is_unity_capture_registered() -> bool {
-    virtualcam::backend::windows_unity::is_available()
+    let hkcr = RegKey::predef(HKEY_CLASSES_ROOT);
+    hkcr.open_subkey(format!(r"CLSID\{UNITY_CAPTURE_CLSID}\InprocServer32"))
+        .is_ok()
 }
 
 pub fn download_ffmpeg<F>(progress_callback: F) -> Result<PathBuf, String>

@@ -4,7 +4,7 @@ Mimic is a Windows/MSVC application. Use focused checks while editing and run th
 
 ## Prerequisites
 
-- Rust 1.92 as pinned by `rust-toolchain.toml`, with the MSVC x64 target, rustfmt, and
+- Rust 1.96.0 as pinned by `rust-toolchain.toml`, with the MSVC x64 target, rustfmt, and
   clippy. Let rustup honor the repository override.
 - Visual Studio 2022 Build Tools with Desktop development with C++ and a Windows SDK.
 - FFmpeg for runtime tests.
@@ -31,6 +31,10 @@ cargo test doctor::tests
 cargo test diagnostics::tests
 ```
 
+For a dependency refresh, run `cargo update`, inspect `Cargo.lock`, then use the
+changelog/value table in [DEPENDENCY_UPDATES.md](DEPENDENCY_UPDATES.md). `cargo check
+--locked` is the fastest integration gate; the release script below is the final gate.
+
 Cargo accepts one test-name filter at a time. Run separate commands when checking multiple modules.
 
 ## Checkpoint gate
@@ -48,9 +52,10 @@ run:
 ```
 
 The all-platform lockfile contains vulnerable `quick-xml 0.39.4` only through
-Wayland build tooling. The audit script first proves `quick-xml`, `anyhow`, and `memmap2`
-are absent from the Windows target graph, then applies the two documented Wayland-only
-advisory exceptions. A future dependency edge into the Windows product fails the gate.
+Wayland build tooling. The audit script first proves `quick-xml` and `memmap2` are absent
+from the Windows target graph, then applies the two documented Wayland-only advisory
+exceptions. `anyhow` is expected in the Windows graph through virtualcam 1.x and is not
+treated as an exclusion. A future dependency edge into the Windows product fails the gate.
 
 Run Cargo commands through the x64 Visual Studio developer environment when the current shell does not already have `INCLUDE`, `LIB`, and the Windows SDK variables.
 
@@ -93,3 +98,7 @@ Before calling a packaged release ready, retain evidence for:
 - UnityCapture setup under UAC approval and denial;
 - OBS and Unity receiver-side video at every exposed output format on the release image;
 - longer multi-hour endurance and broader hardware coverage.
+
+The current evidence and open gates are summarized in
+[project-readiness.md](project-readiness.md); dated July 2026 reports remain historical
+records and are not silently rewritten.

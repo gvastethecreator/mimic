@@ -1,11 +1,35 @@
-# Mimic
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/header/document.svg?title=Mimic&subtitle=Local+media+in.+Virtual+camera+out.&logo=rust&theme=blue&align=center&mode=dark" />
+    <img alt="Mimic — local media in, virtual camera out" src="https://shieldcn.dev/header/document.svg?title=Mimic&subtitle=Local+media+in.+Virtual+camera+out.&logo=rust&theme=blue&align=center&mode=light" />
+  </picture>
+</p>
+
+<p align="center">
+  <a href="https://github.com/gvastethecreator/mimic/actions/workflows/ci.yml"><img alt="CI status" src="https://shieldcn.dev/github/ci/gvastethecreator/mimic.svg?workflow=ci&branch=master&variant=secondary&size=xs" /></a>
+  <a href="https://gvastethecreator.github.io/mimic/"><img alt="Project site" src="https://shieldcn.dev/badge/site-pages-2453a6.svg?logo=githubpages&variant=branded&size=xs" /></a>
+  <a href="https://rustup.rs/"><img alt="Rust 1.96" src="https://shieldcn.dev/badge/Rust-1.96-000000.svg?logo=rust&variant=branded&size=xs" /></a>
+  <a href="https://www.microsoft.com/windows"><img alt="Windows 10 and 11" src="https://shieldcn.dev/badge/Windows-10%2F11-2453a6.svg?logo=windows&variant=branded&size=xs" /></a>
+  <a href="LICENSE"><img alt="MIT source license" src="https://shieldcn.dev/github/license/gvastethecreator/mimic.svg?variant=secondary&size=xs" /></a>
+</p>
 
 Mimic is a Windows virtual-camera studio written in Rust. It plays a local media playlist, can place a physical webcam over the program feed, previews the result, and sends RGB frames to an installed OBS Virtual Camera or Unity Video Capture device.
 
-Version `0.1.0` now has a reproducible **unsigned portable release-candidate**
+Version `0.1.0` has a reproducible **unsigned portable release-candidate**
 workflow. Runtime, diagnostics, packaging, and receiver-side OBS output are proved on the
 development workstation. A signed public release still requires the external gates in
 [TASK-005](docs/tasks/TASK-005-external-release-gates.md).
+
+The 2026-08-15 local release gate passed (26 tests, format, clippy, audit, release build,
+portable ZIP, checksum/provenance, and extracted doctor smoke). Receiver-side OBS/Unity
+proof, clean-machine UAC testing, and license approval remain external gates.
+
+The current dependency baseline was refreshed on **2026-08-15**. This is a Rust/Cargo
+project: it has no JavaScript workspace and therefore does not use Bun or pnpm. The
+toolchain is pinned to Rust `1.96.0`; direct dependency versions, migration notes, and
+upstream changelog links live in [dependency updates](docs/DEPENDENCY_UPDATES.md).
+
+[Project site](https://gvastethecreator.github.io/mimic/) · [Source and issues](https://github.com/gvastethecreator/mimic)
 
 ## Current capabilities
 
@@ -14,7 +38,9 @@ development workstation. A signed public release still requires the external gat
 - Play, pause, seek, elapsed/duration, source dimensions/FPS, and explicit loading/error/empty states.
 - Output at 1280 x 720, 1920 x 1080, or 640 x 480; 30 or 60 FPS.
 - Optional physical-webcam overlay with position, size, and corner-radius controls.
-- OBS Virtual Camera and Unity Video Capture detection through the `virtualcam` backend.
+- OBS Virtual Camera detection through `virtualcam` 1.x and Unity Video Capture detection
+  through its documented Windows registry CLSID (the latest `virtualcam` release no longer
+  ships a Unity backend).
 - Pinned, SHA-256-verified fallback downloads for FFmpeg and UnityCapture.
 - Atomic settings persistence with corrupt-file recovery.
 - Scriptable environment, media, physical-camera, virtual-output, and soak diagnostics.
@@ -23,6 +49,18 @@ development workstation. A signed public release still requires the external gat
   fail-closed Authenticode signing hook.
 
 Mimic does not send audio. It is Windows-only and needs at least one supported virtual-camera backend before output can start.
+
+## Studio tour
+
+These captures come from the real Windows release build using a generated, non-personal test fixture. No physical camera was opened and no simulated interface was used.
+
+| Studio preview | Output setup |
+| --- | --- |
+| <img src="docs/assets/screenshots/studio-preview.webp" alt="Mimic studio with a matte motion-test image loaded in the preview" /> | <img src="docs/assets/screenshots/output-setup.webp" alt="Output resolution, frame-rate, backend, and picture-in-picture controls" /> |
+| **Playback controls** | **Live virtual camera** |
+| <img src="docs/assets/screenshots/playback-controls.webp" alt="Media information, seek bar, transport, and playlist loop controls" /> | <img src="docs/assets/screenshots/live-output.webp" alt="Mimic sending the test fixture to OBS Virtual Camera" /> |
+
+See [capture provenance](docs/assets/screenshots/README.md) for the privacy and runtime boundary.
 
 ## Quick start from source
 
@@ -93,6 +131,10 @@ Settings are written through a temporary file and atomically replaced. A malform
 - [Build, test, and manual verification guide](docs/development.md)
 - [Architecture decision records](docs/adr/README.md)
 - [Release-readiness task ledger](docs/tasks/README.md)
+- [Dependency updates and changelog review](docs/DEPENDENCY_UPDATES.md)
+- [Quality audit and ten review loops](docs/QUALITY_AUDIT.md)
+- [Current project readiness](docs/project-readiness.md)
+- [Technical-debt ledger](docs/technical-debt.md)
 - [Windows release runbook](docs/release/runbook.md)
 - [2026-07-15 release-readiness evidence](docs/release-readiness-2026-07-15.md)
 - [Runtime-stack research decision](docs/research/2026-07-15-runtime-stack-recovery.md)
@@ -108,6 +150,19 @@ media file -> FFmpeg RGB decoder ----\
 physical camera -> FFmpeg RGB capture/             -> virtualcam -> OBS or Unity device
 ```
 
+### Daily commands
+
+The repository's short VS Code task names are in `.vscode/tasks.json`. Equivalent
+commands are:
+
+```powershell
+cargo run --release --bin mimic       # 🚀 dev
+cargo build --locked --release --bins # 🏗️ build
+cargo check --locked                  # 🔎 check
+cargo test --locked --all-targets     # 🧪 test
+cargo clippy --locked --all-targets -- -D warnings # 🛡️ lint
+```
+
 ## Known limits
 
 - The produced ZIP is unsigned. Certificate-backed signing, clean-machine trust, and
@@ -121,4 +176,8 @@ physical camera -> FFmpeg RGB capture/             -> virtualcam -> OBS or Unity
 
 ## License
 
-Mimic is licensed under the [MIT License](LICENSE).
+Mimic's source is licensed under the [MIT License](LICENSE). The current `virtualcam` dependency is AGPL-3.0; public binary distribution remains blocked until its combined-work obligations receive an explicit legal decision. See [current project readiness](docs/project-readiness.md).
+
+## Sponsor
+
+If Mimic helps your workflow, you can support continued maintenance through [GitHub Sponsors](https://github.com/sponsors/gvastethecreator) or [Ko-fi](https://ko-fi.com/gvaste).

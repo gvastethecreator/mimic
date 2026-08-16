@@ -1,0 +1,288 @@
+{
+  "generated_at": "2026-08-15T04:07:39Z",
+  "generated_from_commit": "bbdc901c2fd0e08eef46558a1485f5364f815235",
+  "scope": [
+    "."
+  ],
+  "nodes": [
+    {
+      "id": "build",
+      "path": "build.rs",
+      "role": "Owns the tracked files for the build module.",
+      "type": "interface",
+      "boundary": "Build",
+      "entrypoints": [
+        "build.rs:main"
+      ],
+      "tests": [],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "build.rs",
+            "symbol": "main"
+          }
+        ]
+      }
+    },
+    {
+      "id": "external-dependencies",
+      "path": "src/bin/mimic-doctor.rs",
+      "role": "Represents external packages referenced by tracked source files.",
+      "type": "external",
+      "boundary": "External",
+      "entrypoints": [
+        "src/bin/mimic-doctor.rs:clap"
+      ],
+      "tests": [],
+      "constraints": [
+        "Only dependencies with literal tracked-source references appear here."
+      ],
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/bin/mimic-doctor.rs",
+            "symbol": "clap"
+          }
+        ]
+      }
+    },
+    {
+      "id": "repository",
+      "path": "Cargo.toml",
+      "role": "Owns the tracked files for the repository module.",
+      "type": "module",
+      "boundary": "Repository",
+      "entrypoints": [
+        "Cargo.toml:package"
+      ],
+      "tests": [],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "Cargo.toml",
+            "symbol": "package"
+          }
+        ]
+      }
+    },
+    {
+      "id": "project-site",
+      "path": "docs/index.html",
+      "role": "Serves the English GitHub Pages landing page and links public runtime evidence, readiness records, and repository actions.",
+      "type": "interface",
+      "boundary": "Documentation",
+      "entrypoints": [
+        "docs/index.html:main"
+      ],
+      "tests": [],
+      "constraints": [
+        "The site is dependency-free, contains no runtime application logic, and must preserve honest release blockers."
+      ],
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "docs/index.html",
+            "symbol": "main"
+          },
+          {
+            "path": ".github/workflows/pages.yml",
+            "symbol": "deploy:"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scripts",
+      "path": "scripts",
+      "role": "Owns the tracked files for the scripts module.",
+      "type": "service",
+      "boundary": "Scripts",
+      "entrypoints": [
+        "scripts/msvc-environment.ps1:Initialize"
+      ],
+      "tests": [],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "scripts/msvc-environment.ps1",
+            "symbol": "Initialize"
+          }
+        ]
+      }
+    },
+    {
+      "id": "src",
+      "path": "src",
+      "role": "Owns the tracked files for the src module.",
+      "type": "module",
+      "boundary": "Src",
+      "entrypoints": [
+        "src/lib.rs:pub mod compositor;"
+      ],
+      "tests": [],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/lib.rs",
+            "symbol": "pub mod compositor;"
+          }
+        ]
+      }
+    },
+    {
+      "id": "src-bin-mimic-doctor",
+      "path": "src/bin/mimic-doctor.rs",
+      "role": "Owns the tracked files for the src / bin / mimic-doctor module.",
+      "type": "module",
+      "boundary": "Src",
+      "entrypoints": [
+        "src/bin/mimic-doctor.rs:DoctorCommand"
+      ],
+      "tests": [],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/bin/mimic-doctor.rs",
+            "symbol": "DoctorCommand"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "project-site",
+      "to": "repository",
+      "type": "reads",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "docs/index.html",
+            "symbol": "project-readiness.md"
+          },
+          {
+            "path": "docs/index.html",
+            "symbol": "github.com/gvastethecreator/mimic"
+          }
+        ]
+      }
+    },
+    {
+      "from": "src",
+      "to": "external-dependencies",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/compositor.rs",
+            "symbol": "virtualcam"
+          },
+          {
+            "path": "src/doctor.rs",
+            "symbol": "serde"
+          },
+          {
+            "path": "src/doctor.rs",
+            "symbol": "serde_json"
+          },
+          {
+            "path": "src/doctor.rs",
+            "symbol": "sha2"
+          },
+          {
+            "path": "src/doctor.rs",
+            "symbol": "windows_sys"
+          },
+          {
+            "path": "src/gui.rs",
+            "symbol": "eframe"
+          },
+          {
+            "path": "src/gui.rs",
+            "symbol": "rfd"
+          },
+          {
+            "path": "src/main.rs",
+            "symbol": "eframe"
+          }
+        ]
+      }
+    },
+    {
+      "from": "src-bin-mimic-doctor",
+      "to": "external-dependencies",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/bin/mimic-doctor.rs",
+            "symbol": "clap"
+          },
+          {
+            "path": "src/bin/mimic-doctor.rs",
+            "symbol": "mimic"
+          }
+        ]
+      }
+    }
+  ],
+  "flows": [
+    {
+      "trigger": "GitHub Pages request for /mimic/",
+      "steps": [
+        "project-site",
+        "repository"
+      ],
+      "outcome": "The static project site presents runtime evidence and routes readers to source, release guidance, and the readiness ledger."
+    },
+    {
+      "trigger": "Tracked reference src/compositor.rs:virtualcam",
+      "steps": [
+        "src",
+        "external-dependencies"
+      ],
+      "outcome": "The verified dependency path reaches external-dependencies through 1 step(s)."
+    },
+    {
+      "trigger": "Tracked reference src/bin/mimic-doctor.rs:clap",
+      "steps": [
+        "src-bin-mimic-doctor",
+        "external-dependencies"
+      ],
+      "outcome": "The verified dependency path reaches external-dependencies through 1 step(s)."
+    },
+    {
+      "trigger": "Tracked reference src/doctor.rs:serde",
+      "steps": [
+        "src",
+        "external-dependencies"
+      ],
+      "outcome": "The verified dependency reaches external-dependencies."
+    }
+  ]
+}

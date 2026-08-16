@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Mimic is a local Windows virtual-camera studio for media playlists, physical-camera overlays, and OBS or Unity output." />
+    <meta name="theme-color" content="#0c1018" />
+    <title>Mimic — Local media in. Virtual camera out.</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="Mimic home">
+        <span class="wordmark-mark" aria-hidden="true">M</span>
+        <span>Mimic</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#workflow">Workflow</a>
+        <a href="#proof">Proof</a>
+        <a href="https://github.com/gvastethecreator/mimic">GitHub</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Windows / Rust / local-first</p>
+          <h1 id="hero-title">Make any local frame act like a camera.</h1>
+          <p class="lede">Build a media playlist, preview every frame, and send the result to OBS Virtual Camera or Unity Video Capture—without uploading your media.</p>
+          <div class="actions">
+            <a class="button button-primary" href="https://github.com/gvastethecreator/mimic#quick-start-from-source">Run from source</a>
+            <a class="button button-quiet" href="https://github.com/gvastethecreator/mimic/blob/master/docs/release/runbook.md">Read the runbook</a>
+          </div>
+        </div>
+        <aside class="signal-card" aria-label="Current release-candidate status">
+          <p class="signal-label">Current signal</p>
+          <p class="signal-state"><span aria-hidden="true"></span> Backend proved</p>
+          <dl>
+            <div><dt>Output</dt><dd>OBS Virtual Camera</dd></div>
+            <div><dt>Build</dt><dd>Unsigned RC</dd></div>
+            <div><dt>Privacy</dt><dd>Local media</dd></div>
+          </dl>
+          <p class="signal-note">The workstation proof passed. Signed distribution and legal approval remain separate gates.</p>
+        </aside>
+      </section>
+
+      <section class="stage" id="proof" aria-labelledby="stage-title">
+        <div class="section-heading">
+          <p class="eyebrow">Real runtime evidence</p>
+          <h2 id="stage-title">The same frame, all the way to live output.</h2>
+        </div>
+        <figure>
+          <img src="assets/screenshots/live-output.webp" width="1600" height="900" alt="Mimic sending a generated motion-test fixture to OBS Virtual Camera" />
+          <figcaption><span>01 / Live output</span><span>Physical camera disabled</span></figcaption>
+        </figure>
+      </section>
+
+      <section class="feature-grid" aria-label="Mimic capabilities">
+        <article>
+          <p class="index">01</p>
+          <h2>Playlist, not one-off input</h2>
+          <p>Queue video, GIF, and still-image sources. Select, seek, loop, pause, and advance without rebuilding a scene.</p>
+        </article>
+        <article class="feature-accent">
+          <p class="index">02</p>
+          <h2>One controlled output</h2>
+          <p>Choose resolution and frame rate before going live. Output controls lock while the virtual camera is active.</p>
+        </article>
+        <article>
+          <p class="index">03</p>
+          <h2>Camera overlay is opt-in</h2>
+          <p>A physical webcam is opened only after explicit device selection. Picture-in-picture stays off by default.</p>
+        </article>
+      </section>
+
+      <section class="workflow" id="workflow" aria-labelledby="workflow-title">
+        <div class="section-heading compact">
+          <p class="eyebrow">Three moves</p>
+          <h2 id="workflow-title">From a file to a camera source.</h2>
+        </div>
+        <ol>
+          <li><span>1</span><div><h3>Add media</h3><p>Drop files or use the native picker. Mimic filters duplicates and reports missing sources.</p></div></li>
+          <li><span>2</span><div><h3>Set the signal</h3><p>Choose 720p, 1080p, or 480p at 30 or 60 frames per second.</p></div></li>
+          <li><span>3</span><div><h3>Start output</h3><p>Select the matching OBS or Unity virtual camera inside the receiving application.</p></div></li>
+        </ol>
+      </section>
+
+      <section class="gallery" aria-labelledby="gallery-title">
+        <div class="section-heading compact">
+          <p class="eyebrow">Inside the studio</p>
+          <h2 id="gallery-title">Controls stay beside the frame.</h2>
+        </div>
+        <div class="gallery-grid">
+          <figure><img src="assets/screenshots/output-setup.webp" width="1600" height="900" alt="Mimic output setup controls" /><figcaption>Output setup</figcaption></figure>
+          <figure><img src="assets/screenshots/playback-controls.webp" width="1600" height="900" alt="Mimic playback and loop controls" /><figcaption>Playback controls</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="release-note" aria-labelledby="release-title">
+        <p class="eyebrow">Release boundary</p>
+        <h2 id="release-title">The build works. Distribution is not rubber-stamped.</h2>
+        <p>The portable package, diagnostics, audit, and local output proof pass. Public binaries remain blocked on Authenticode signing, clean-machine testing, and an explicit decision for the AGPL-3.0 `virtualcam` dependency.</p>
+        <a href="project-readiness.md">Read the complete readiness record →</a>
+      </section>
+    </main>
+
+    <footer>
+      <p>Mimic is maintained by <a href="https://github.com/gvastethecreator">gvastethecreator</a>.</p>
+      <p><a href="https://github.com/sponsors/gvastethecreator">Sponsor on GitHub</a> · <a href="https://ko-fi.com/gvaste">Support on Ko-fi</a></p>
+    </footer>
+  </body>
+</html>
