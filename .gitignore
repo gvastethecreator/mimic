@@ -1,5 +1,6 @@
 /target
-/.scratch/
+.local/
+.scratch/
 /dist/
 *.log
 *.tmp

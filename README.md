@@ -17,8 +17,7 @@ Mimic is a Windows virtual-camera studio written in Rust. It plays a local media
 
 Version `0.1.0` has a reproducible **unsigned portable release-candidate**
 workflow. Runtime, diagnostics, packaging, and receiver-side OBS output are proved on the
-development workstation. A signed public release still requires the external gates in
-[TASK-005](docs/tasks/TASK-005-external-release-gates.md).
+development workstation. A signed public release still needs a real signing identity, clean-machine UAC and installer/driver checks, and an explicit legal decision on the AGPL `virtualcam` dependency.
 
 The 2026-08-15 local release gate passed (26 tests, format, clippy, audit, release build,
 portable ZIP, checksum/provenance, and extracted doctor smoke). Receiver-side OBS/Unity
@@ -127,20 +126,10 @@ Settings are written through a temporary file and atomically replaced. A malform
 
 ## Architecture and development
 
-- [Runtime architecture and failure model](docs/architecture.md)
-- [Build, test, and manual verification guide](docs/development.md)
-- [Architecture decision records](docs/adr/README.md)
-- [Release-readiness task ledger](docs/tasks/README.md)
-- [Dependency updates and changelog review](docs/DEPENDENCY_UPDATES.md)
-- [Quality audit and ten review loops](docs/QUALITY_AUDIT.md)
-- [Current project readiness](docs/project-readiness.md)
-- [Technical-debt ledger](docs/technical-debt.md)
-- [Windows release runbook](docs/release/runbook.md)
-- [2026-07-15 release-readiness evidence](docs/release-readiness-2026-07-15.md)
-- [Runtime-stack research decision](docs/research/2026-07-15-runtime-stack-recovery.md)
-- [Release-readiness research](docs/research/2026-07-15-release-readiness.md)
-- [2026-07-15 health-recovery evidence report](docs/health-recovery-2026-07-15.md)
-- [Change log](CHANGELOG.md)
+Build, test, and verification steps are in [development](docs/development.md).
+Dependency pins and migration notes are in [dependency updates](docs/DEPENDENCY_UPDATES.md).
+Packaging and signing steps are in the [Windows release runbook](docs/release/runbook.md).
+Changes are listed in the [changelog](CHANGELOG.md).
 
 The short runtime flow is:
 
@@ -176,7 +165,7 @@ cargo clippy --locked --all-targets -- -D warnings # 🛡️ lint
 
 ## License
 
-Mimic's source is licensed under the [MIT License](LICENSE). The current `virtualcam` dependency is AGPL-3.0; public binary distribution remains blocked until its combined-work obligations receive an explicit legal decision. See [current project readiness](docs/project-readiness.md).
+Mimic's source is licensed under the [MIT License](LICENSE). The current `virtualcam` dependency is AGPL-3.0; public binary distribution remains blocked until its combined-work obligations receive an explicit legal decision.
 
 ## Sponsor
 

@@ -16,8 +16,7 @@ All notable changes to Mimic are recorded here. The project has not published a 
   VS Code tasks plus dependency, readiness, quality, and technical-debt ledgers.
 - Updated the target-aware audit guard for virtualcam 1.x's expected `anyhow` edge while
   retaining the narrow Wayland-only `quick-xml`/`memmap2` checks.
-- Cleanup removed generated media/probe artifacts from `.scratch`; durable planning notes
-  remain available there.
+- Cleanup removed generated media/probe artifacts from local scratch.
 
 ### Added
 

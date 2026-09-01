@@ -8,4 +8,4 @@ The four README images were captured on 2026-08-15 from the local Windows releas
 - Privacy: picture-in-picture stayed disabled and no physical camera was opened.
 - Processing: the runtime captures were cropped and encoded as WebP; the interface itself was not reconstructed or retouched.
 
-The generated source remains in the maintenance scratch area rather than the product repository because it is test input, not bundled product content.
+The generated source image is test input only. It is not bundled with the product.

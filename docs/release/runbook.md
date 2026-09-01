@@ -1,9 +1,7 @@
 # Windows release runbook
 
 This runbook produces and verifies an **unsigned release-candidate artifact**. It does
-not turn an unverified build into a signed public release; see
-[ADR-0001](../adr/ADR-0001-portable-windows-release.md) and
-[TASK-005](../tasks/TASK-005-external-release-gates.md).
+not turn an unverified build into a signed public release.
 
 ## Prerequisites
 

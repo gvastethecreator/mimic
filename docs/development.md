@@ -80,7 +80,7 @@ ffmpeg -f lavfi -i testsrc2=size=640x360:rate=30 -t 2 -pix_fmt yuv420p mimic-sam
 
 ## Release evidence obtained
 
-The dated [release-readiness report](release-readiness-2026-07-15.md) records:
+The local workstation proof already covers:
 
 - focused and full automated checks;
 - real media decode and bounded soak metrics;
@@ -99,6 +99,3 @@ Before calling a packaged release ready, retain evidence for:
 - OBS and Unity receiver-side video at every exposed output format on the release image;
 - longer multi-hour endurance and broader hardware coverage.
 
-The current evidence and open gates are summarized in
-[project-readiness.md](project-readiness.md); dated July 2026 reports remain historical
-records and are not silently rewritten.
