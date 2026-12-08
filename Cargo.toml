@@ -29,7 +29,7 @@ windows-sys = { version = "0.61.2", features = ["Win32_UI_Shell", "Win32_Foundat
 dirs-next = "2.0.0"
 
 [target.'cfg(windows)'.build-dependencies]
-ico = "0.5.0"
+ico = "0.6.0"
 resvg = { version = "0.48.1", default-features = false }
 winres = "0.1.12"
 
